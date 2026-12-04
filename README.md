@@ -1,14 +1,41 @@
 # Imugi Instances
 
-Game instance definitions and optional bundled cover/icon artwork for [Imugi Hub](https://github.com/NiRUNELEM/imugi-hub) (no game files, keys, local paths, or language packs).
+Game instance recipes and optional bundled cover/icon artwork for [Imugi Hub](https://github.com/NiRUNELEM/imugi-hub) (no game files, local paths, or language packs).
 
 ## Included Games
 
-| Game | Servers | Driver / Engine | Files |
+| Game | Servers | Driver / Patcher Add-on | Files |
 | :--- | :--- | :--- | :--- |
-| Azur Promilia | JP, KR, TW | YooAsset 2.3.1 (MMAP v1) | [`games/azur-promilia/`](games/azur-promilia/) |
+| Azur Promilia | JP, KR, TW | `addon` (`imugi-toolkit` · YooAsset 2.3.1) | [`games/azur-promilia/`](games/azur-promilia/) |
 
-Instance recipes contain metadata and path rules only — no game assets, binaries, or language files are bundled.
+Instance recipes contain metadata, path rules, and driver configuration only — no game assets, binaries, or language files are bundled.
+
+## Recipe Format (`addon` Driver)
+
+Engine-specific patching configuration lives inside `driver_config` and is passed to the declared `patcher_addon` during staged commits:
+
+```json
+{
+  "id": "azur-promilia-jp",
+  "game_key": "azur-promilia",
+  "server": "JP",
+  "display_name": "Azur Promilia (JP)",
+  "pack_version": "1.1.0",
+  "package_driver": "addon",
+  "table_driver": "none",
+  "patcher_addon": "imugi-toolkit",
+  "driver_config": {
+    "engine": "yooasset_v231",
+    "source_lang": "jp",
+    "vstring_package": "raw_base_package",
+    "table_package": "raw_streaming_package",
+    "default_package": "default_package",
+    "static_package": "static_package"
+  },
+  "executable_name": "AzurPromiliaJP.exe",
+  "data_dir_name": "AzurPromiliaJP_Data"
+}
+```
 
 ## Layout
 

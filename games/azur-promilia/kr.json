@@ -9,16 +9,58 @@
   "display_name": "Azur Promilia (KR)",
   "author": "NiRU",
   "official": true,
-  "pack_version": "1.0.3",
+  "pack_version": "1.1.0",
   "cover_file": "games/azur-promilia/assets/kr-cover.png",
   "icon_file": "games/azur-promilia/assets/kr-icon.png",
   "cover_version": "2",
   "icon_version": "2",
   "channel_url": null,
-  "description": "Azur Promilia (KR) · YooAsset 2.3.1",
+  "description": "Azur Promilia (KR) · YooAsset 2.3.1 (via imugi-toolkit)",
   "engine": "Unity IL2CPP",
-  "package_driver": "yooasset_v231",
-  "table_driver": "mmap_vstring_lrgb1001",
+  "package_driver": "addon",
+  "table_driver": "none",
+  "patcher_addon": "imugi-toolkit",
+  "driver_config": {
+    "engine": "yooasset_v231",
+    "source_lang": "ko",
+    "vstring_package": "raw_base_package",
+    "vstring_path_key": 1,
+    "table_package": "raw_streaming_package",
+    "table_asset_path": "Assets/ResourcesAssets/Config/NewTableMMap/table_data.bytes",
+    "default_package": "default_package",
+    "static_package": "static_package",
+    "static_text_path": "Assets/ResourcesLang/kr/UI/StaticText/ast_staticTextKeyConfig.asset",
+    "sdf_asset_paths": [
+      "Assets/ResourcesLang/kr/UI/FontAsset/sdf_a00.asset",
+      "Assets/ResourcesLang/kr/UI/FontAsset/sdf_b00.asset",
+      "Assets/ResourcesLang/kr/UI/FontAsset/sdf_c00.asset"
+    ],
+    "startup_resources_asset": "builtInLangString",
+    "startup_static_asset": "updatableBuiltInLangString",
+    "font_slots": [
+      {
+        "slot_name": "a00",
+        "font_file": "pack/fonts/a00.ttf",
+        "default_asset_paths": [
+          "Assets/ResourcesLang/kr/UI/Font/a00.otf"
+        ]
+      },
+      {
+        "slot_name": "b00",
+        "font_file": "pack/fonts/b00.ttf",
+        "default_asset_paths": [
+          "Assets/ResourcesLang/kr/UI/Font/b00.otf"
+        ]
+      },
+      {
+        "slot_name": "c00",
+        "font_file": "pack/fonts/c00.ttf",
+        "default_asset_paths": [
+          "Assets/ResourcesLang/kr/UI/Font/c00.otf"
+        ]
+      }
+    ]
+  },
   "source_lang": "ko",
   "target_lang": "th",
   "active_lang": null,
@@ -40,43 +82,6 @@
   ],
   "launcher_config_file": "game-launcher-config.json",
   "remote_version_url": null,
-  "vstring_package": "raw_base_package",
-  "vstring_path_key": 1,
-  "table_package": "raw_streaming_package",
-  "table_asset_path": "Assets/ResourcesAssets/Config/NewTableMMap/table_data.bytes",
-  "default_package": "default_package",
-  "static_package": "static_package",
-  "static_text_path": "Assets/ResourcesLang/kr/UI/StaticText/ast_staticTextKeyConfig.asset",
-  "sdf_asset_paths": [
-    "Assets/ResourcesLang/kr/UI/FontAsset/sdf_a00.asset",
-    "Assets/ResourcesLang/kr/UI/FontAsset/sdf_b00.asset",
-    "Assets/ResourcesLang/kr/UI/FontAsset/sdf_c00.asset"
-  ],
-  "startup_resources_asset": "builtInLangString",
-  "startup_static_asset": "updatableBuiltInLangString",
-  "font_slots": [
-    {
-      "slot_name": "a00",
-      "font_file": "pack/fonts/a00.ttf",
-      "default_asset_paths": [
-        "Assets/ResourcesLang/kr/UI/Font/a00.otf"
-      ]
-    },
-    {
-      "slot_name": "b00",
-      "font_file": "pack/fonts/b00.ttf",
-      "default_asset_paths": [
-        "Assets/ResourcesLang/kr/UI/Font/b00.otf"
-      ]
-    },
-    {
-      "slot_name": "c00",
-      "font_file": "pack/fonts/c00.ttf",
-      "default_asset_paths": [
-        "Assets/ResourcesLang/kr/UI/Font/c00.otf"
-      ]
-    }
-  ],
   "master_path": "pack/translation_master.json",
   "origin_path": "origin/origin.json",
   "glossary_path": "pack/glossary.json",
