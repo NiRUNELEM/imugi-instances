@@ -70,3 +70,7 @@ https://raw.githubusercontent.com/NiRUNELEM/imugi-instances/main/instances_catal
 - **Instances:** [NiRUNELEM/imugi-instances](https://github.com/NiRUNELEM/imugi-instances)
 - **Language Packs:** [NiRUNELEM/imugi-lang-packs](https://github.com/NiRUNELEM/imugi-lang-packs)
 - **Add-ons:** [NiRUNELEM/imugi-addons](https://github.com/NiRUNELEM/imugi-addons)
+
+## License & Disclaimer
+
+Recipe JSON files and catalog metadata are licensed under the [MIT License](LICENSE). This repository does not bundle game executables, game archives, decryption keys, or language packs. Game titles, trademarks, and optional preview artwork belong to their respective copyright holders.

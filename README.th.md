@@ -70,3 +70,7 @@ https://raw.githubusercontent.com/NiRUNELEM/imugi-instances/main/instances_catal
 - **Instances:** [NiRUNELEM/imugi-instances](https://github.com/NiRUNELEM/imugi-instances)
 - **Language Packs:** [NiRUNELEM/imugi-lang-packs](https://github.com/NiRUNELEM/imugi-lang-packs)
 - **Add-ons:** [NiRUNELEM/imugi-addons](https://github.com/NiRUNELEM/imugi-addons)
+
+## ใบอนุญาตและข้อสงวนสิทธิ์
+
+ไฟล์สูตร Instance JSON และ metadata ของแคตตาล็อกอยู่ภายใต้ [MIT License](LICENSE) รีโพนี้ไม่แจกไฟล์รันเกม ไฟล์เกมต้นฉบับ คีย์ถอดรหัส หรือแพ็กภาษา ชื่อเกม เครื่องหมายการค้า และภาพปก/ไอคอนตัวอย่างเป็นลิขสิทธิ์ของเจ้าของสิทธิ์นั้นๆ
