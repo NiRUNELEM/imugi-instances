@@ -1,0 +1,42 @@
+# Imugi Instances
+
+Game instance definitions and optional bundled cover/icon artwork for [Imugi Hub](https://github.com/NiRUNELEM/imugi-hub) (no game files, keys, local paths, or language packs).
+
+## Included Games
+
+| Game | Servers | Driver / Engine | Files |
+| :--- | :--- | :--- | :--- |
+| Azur Promilia | JP, KR, TW | YooAsset 2.3.1 (MMAP v1) | [`games/azur-promilia/`](games/azur-promilia/) |
+
+Instance recipes contain metadata and path rules only — no game assets, binaries, or language files are bundled.
+
+## Layout
+
+```text
+imugi-instances/
+├── README.md
+├── instances_catalog.json
+└── games/
+    └── <game_key>/
+        ├── assets/
+        │   ├── <server>-cover.webp
+        │   └── <server>-icon.png
+        └── <server>.json
+```
+
+Each recipe entry in `instances_catalog.json` (and `<server>.json`) may include optional same-origin `cover_file`, `icon_file`, `cover_version`, and `icon_version` fields (PNG, WebP, JPG, or BMP; icons up to 2048px / 8 MB, covers up to 16384px / 50 MB). User customizations in `custom/` always take precedence and survive updates.
+
+## Usage
+
+Pre-configured in [Imugi Hub](https://github.com/NiRUNELEM/imugi-hub/releases/latest). Manual source URL (**Settings > Sources > Instances**):
+
+```text
+https://raw.githubusercontent.com/NiRUNELEM/imugi-instances/main/instances_catalog.json
+```
+
+## Repositories
+
+- **App:** [NiRUNELEM/imugi-hub](https://github.com/NiRUNELEM/imugi-hub) ([Releases](https://github.com/NiRUNELEM/imugi-hub/releases/latest))
+- **Instances:** [NiRUNELEM/imugi-instances](https://github.com/NiRUNELEM/imugi-instances)
+- **Language Packs:** [NiRUNELEM/imugi-lang-packs](https://github.com/NiRUNELEM/imugi-lang-packs)
+- **Add-ons:** [NiRUNELEM/imugi-addons](https://github.com/NiRUNELEM/imugi-addons)

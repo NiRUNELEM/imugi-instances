@@ -1,0 +1,51 @@
+{
+    "schema_version":  "imugi-instance-catalog-v1",
+    "catalog_name":  "Imugi Instances",
+    "recipes":  [
+                    {
+                        "id":  "azur-promilia-jp",
+                        "game_key":  "azur-promilia",
+                        "server":  "JP",
+                        "display_name":  "Azur Promilia (JP)",
+                        "executable_name":  "AzurPromiliaJP.exe",
+                        "package_driver":  "yooasset_v231",
+                        "recipe_version":  "1.0.2",
+                        "recipe_file":  "games/azur-promilia/jp.json",
+                        "cover_file":  "games/azur-promilia/assets/jp-cover.webp",
+                        "icon_file":  "games/azur-promilia/assets/jp-icon.png",
+                        "cover_version":  "2",
+                        "icon_version":  "2",
+                        "description":  "Japan Server · YooAsset 2.3.1"
+                    },
+                    {
+                        "id":  "azur-promilia-tw",
+                        "game_key":  "azur-promilia",
+                        "server":  "TW",
+                        "display_name":  "Azur Promilia (TW)",
+                        "executable_name":  "AzurPromiliaTW.exe",
+                        "package_driver":  "yooasset_v231",
+                        "recipe_version":  "1.0.3",
+                        "recipe_file":  "games/azur-promilia/tw.json",
+                        "cover_file":  "games/azur-promilia/assets/tw-cover.png",
+                        "icon_file":  "games/azur-promilia/assets/tw-icon.png",
+                        "cover_version":  "2",
+                        "icon_version":  "2",
+                        "description":  "Taiwan / HK Server · YooAsset 2.3.1"
+                    },
+                    {
+                        "id":  "azur-promilia-kr",
+                        "game_key":  "azur-promilia",
+                        "server":  "KR",
+                        "display_name":  "Azur Promilia (KR)",
+                        "executable_name":  "AzurPromiliaKR.exe",
+                        "package_driver":  "yooasset_v231",
+                        "recipe_version":  "1.0.3",
+                        "recipe_file":  "games/azur-promilia/kr.json",
+                        "cover_file":  "games/azur-promilia/assets/kr-cover.png",
+                        "icon_file":  "games/azur-promilia/assets/kr-icon.png",
+                        "cover_version":  "2",
+                        "icon_version":  "2",
+                        "description":  "Korea Server · YooAsset 2.3.1"
+                    }
+                ]
+}

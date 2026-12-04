@@ -1,0 +1,132 @@
+{
+  "id": "azur-promilia-jp",
+  "game_key": "azur-promilia",
+  "server": "JP",
+  "dependencies": [],
+  "package_sources": [
+    "https://raw.githubusercontent.com/NiRUNELEM/imugi-lang-packs/main/registry.json"
+  ],
+  "display_name": "Azur Promilia (JP)",
+  "author": "NiRU",
+  "official": true,
+  "pack_version": "1.0.2",
+  "cover_file": "games/azur-promilia/assets/jp-cover.webp",
+  "icon_file": "games/azur-promilia/assets/jp-icon.png",
+  "cover_version": "2",
+  "icon_version": "2",
+  "channel_url": null,
+  "description": "Azur Promilia (JP) · YooAsset 2.3.1",
+  "engine": "Unity IL2CPP",
+  "package_driver": "yooasset_v231",
+  "table_driver": "mmap_vstring_lrgb1001",
+  "source_lang": "jp",
+  "target_lang": "th",
+  "active_lang": null,
+  "active_pack_id": null,
+  "languages": [],
+  "executable_name": "AzurPromiliaJP.exe",
+  "data_dir_name": "AzurPromiliaJP_Data",
+  "game_dir": null,
+  "game_dir_candidates": [
+    "YostarGames\\AZUPRO_JP",
+    "Games\\YostarGames\\AZUPRO_JP",
+    "Game\\YostarGames\\AZUPRO_JP",
+    "Games\\AZUPRO_JP",
+    "AZUPRO_JP"
+  ],
+  "launcher_exe_name": "AZUPRO_JP_Gamelauncher.exe",
+  "launcher_exe": null,
+  "launcher_dir_candidates": [
+    "YostarGames\\AZUPRO_JP_Gamelauncher",
+    "Games\\YostarGames\\AZUPRO_JP_Gamelauncher",
+    "AZUPRO_JP_Gamelauncher"
+  ],
+  "launcher_config_file": "game-launcher-config.json",
+  "remote_version_url": null,
+  "vstring_package": "raw_base_package",
+  "vstring_path_key": 1,
+  "table_package": "raw_streaming_package",
+  "table_asset_path": "Assets/ResourcesAssets/Config/NewTableMMap/table_data.bytes",
+  "default_package": "default_package",
+  "static_package": "static_package",
+  "static_text_path": "Assets/ResourcesLang/jp/UI/StaticText/ast_staticTextKeyConfig.asset",
+  "sdf_asset_paths": [
+    "Assets/ResourcesLang/jp/UI/FontAsset/sdf_a00.asset",
+    "Assets/ResourcesLang/jp/UI/FontAsset/sdf_b00.asset",
+    "Assets/ResourcesLang/jp/UI/FontAsset/sdf_c00.asset"
+  ],
+  "startup_resources_asset": "builtInLangString",
+  "startup_static_asset": "updatableBuiltInLangString",
+  "font_slots": [
+    {
+      "slot_name": "a00",
+      "font_file": "pack/fonts/a00.ttf",
+      "default_asset_paths": [
+        "Assets/ResourcesLang/jp/UI/Font/a00.otf",
+        "Assets/ResourcesLang/jp/UI/Font/a00_jp_input_noheight.otf"
+      ]
+    },
+    {
+      "slot_name": "b00",
+      "font_file": "pack/fonts/b00.ttf",
+      "default_asset_paths": [
+        "Assets/ResourcesLang/jp/UI/Font/b00.otf",
+        "Assets/ResourcesLang/jp/UI/Font/b00_jp_input_noheight.otf"
+      ]
+    },
+    {
+      "slot_name": "c00",
+      "font_file": "pack/fonts/c00.ttf",
+      "default_asset_paths": [
+        "Assets/ResourcesLang/jp/UI/Font/c00.otf"
+      ]
+    }
+  ],
+  "master_path": "pack/translation_master.json",
+  "origin_path": "origin/origin.json",
+  "glossary_path": "pack/glossary.json",
+  "remote_catalog_url": null,
+  "backup_dir": "backup",
+  "category_rules": [
+    {
+      "id": "01_ui_system",
+      "description": "UI, Menus, Static UI, Startup",
+      "kinds": [
+        "static_ui",
+        "startup"
+      ],
+      "table_prefixes": [
+        "option",
+        "common_",
+        "ui_",
+        "system_",
+        "mail",
+        "shop",
+        "gacha"
+      ],
+      "table_exact": [],
+      "is_fallback": false
+    },
+    {
+      "id": "02_story_dialogue",
+      "description": "Story & Dialogue",
+      "kinds": [],
+      "table_prefixes": [
+        "story",
+        "words",
+        "char_",
+        "task"
+      ],
+      "table_exact": [],
+      "is_fallback": false
+    },
+    {
+      "id": "03_misc_other",
+      "description": "Remaining Tables",
+      "kinds": [],
+      "table_prefixes": [],
+      "table_exact": [],
+      "is_fallback": true
+    }
+  ]
+}
