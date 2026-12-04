@@ -33,22 +33,6 @@
       "cover_version": "2",
       "icon_version": "2",
       "description": "Taiwan / HK Server · YooAsset 2.3.1 (via imugi-toolkit)"
-    },
-    {
-      "id": "azur-promilia-kr",
-      "game_key": "azur-promilia",
-      "server": "KR",
-      "display_name": "Azur Promilia (KR)",
-      "executable_name": "AzurPromiliaKR.exe",
-      "package_driver": "addon",
-      "patcher_addon": "imugi-toolkit",
-      "recipe_version": "1.1.0",
-      "recipe_file": "games/azur-promilia/kr.json",
-      "cover_file": "games/azur-promilia/assets/kr-cover.png",
-      "icon_file": "games/azur-promilia/assets/kr-icon.png",
-      "cover_version": "2",
-      "icon_version": "2",
-      "description": "Korea Server · YooAsset 2.3.1 (via imugi-toolkit)"
     }
   ]
 }

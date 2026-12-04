@@ -8,7 +8,7 @@ Game instance recipes and optional bundled cover/icon artwork for [Imugi Hub](ht
 
 | Game | Servers | Driver / Patcher Add-on | Files |
 | :--- | :--- | :--- | :--- |
-| Azur Promilia | JP, KR, TW | `addon` (`imugi-toolkit` · YooAsset 2.3.1) | [`games/azur-promilia/`](games/azur-promilia/) |
+| Azur Promilia | JP, TW | `addon` (`imugi-toolkit` · YooAsset 2.3.1) | [`games/azur-promilia/`](games/azur-promilia/) |
 
 Instance recipes contain metadata, path rules, and driver configuration only -- no game assets, binaries, or language files are bundled.
 

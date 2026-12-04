@@ -8,7 +8,7 @@
 
 | เกม | เซิร์ฟเวอร์ | ไดรเวอร์ / Patcher Add-on | ไฟล์ |
 | :--- | :--- | :--- | :--- |
-| Azur Promilia | JP, KR, TW | `addon` (`imugi-toolkit` · YooAsset 2.3.1) | [`games/azur-promilia/`](games/azur-promilia/) |
+| Azur Promilia | JP, TW | `addon` (`imugi-toolkit` · YooAsset 2.3.1) | [`games/azur-promilia/`](games/azur-promilia/) |
 
 ไฟล์สูตร Instance เก็บเฉพาะข้อมูลพื้นฐาน กฎค้นหาโฟลเดอร์เกม และการตั้งค่าไดรเวอร์เท่านั้น ไม่มีไฟล์ตัวเกมหรือไฟล์ภาษาแนบมาด้วย
 
