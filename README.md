@@ -1,5 +1,7 @@
 # Imugi Instances
 
+**English** | [ภาษาไทย](README.th.md)
+
 Game instance recipes and optional bundled cover/icon artwork for [Imugi Hub](https://github.com/NiRUNELEM/imugi-hub) (no game files, local paths, or language packs).
 
 ## Included Games
@@ -8,7 +10,7 @@ Game instance recipes and optional bundled cover/icon artwork for [Imugi Hub](ht
 | :--- | :--- | :--- | :--- |
 | Azur Promilia | JP, KR, TW | `addon` (`imugi-toolkit` · YooAsset 2.3.1) | [`games/azur-promilia/`](games/azur-promilia/) |
 
-Instance recipes contain metadata, path rules, and driver configuration only — no game assets, binaries, or language files are bundled.
+Instance recipes contain metadata, path rules, and driver configuration only -- no game assets, binaries, or language files are bundled.
 
 ## Recipe Format (`addon` Driver)
 
@@ -42,6 +44,7 @@ Engine-specific patching configuration lives inside `driver_config` and is passe
 ```text
 imugi-instances/
 ├── README.md
+├── README.th.md
 ├── instances_catalog.json
 └── games/
     └── <game_key>/
