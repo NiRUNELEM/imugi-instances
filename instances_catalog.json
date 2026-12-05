@@ -26,12 +26,12 @@
       "executable_name": "AzurPromilia.exe",
       "package_driver": "addon",
       "patcher_addon": "imugi-toolkit",
-      "recipe_version": "1.1.1",
+      "recipe_version": "1.1.2",
       "recipe_file": "games/azur-promilia/tw.json",
-      "cover_file": "games/azur-promilia/assets/tw-cover.png",
+      "cover_file": "games/azur-promilia/assets/tw-cover.webp",
       "icon_file": "games/azur-promilia/assets/tw-icon.png",
-      "cover_version": "2",
-      "icon_version": "2",
+      "cover_version": "3",
+      "icon_version": "3",
       "description": "Taiwan / HK Server · YooAsset 2.3.1 (via imugi-toolkit)"
     }
   ]
