@@ -6,7 +6,7 @@
 
 | Component | Supported | Notes |
 | :--- | :--- | :--- |
-| `instances_catalog.json` | Yes (`main`) | Active instance index for Imugi Hub `v1.1.2+` |
+| `instances_catalog.json` | Yes (`main`) | Active instance index for Imugi Hub `v1.2.0+` |
 | `games/<game_key>/<server>.json` | Yes (`main`) | Declarative instance recipes |
 | `games/<game_key>/assets/*` | Yes (`main`) | Optional cover and icon preview artwork |
 

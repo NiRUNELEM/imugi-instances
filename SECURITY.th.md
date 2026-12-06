@@ -6,7 +6,7 @@
 
 | ส่วนประกอบ | สถานะ | หมายเหตุ |
 | :--- | :--- | :--- |
-| `instances_catalog.json` | รองรับ (`main`) | ดัชนีสูตรเกมสำหรับ Imugi Hub `v1.1.2+` |
+| `instances_catalog.json` | รองรับ (`main`) | ดัชนีสูตรเกมสำหรับ Imugi Hub `v1.2.0+` |
 | `games/<game_key>/<server>.json` | รองรับ (`main`) | สูตรตั้งค่า Instance แบบ JSON |
 | `games/<game_key>/assets/*` | รองรับ (`main`) | รูปปกและไอคอนตัวอย่าง |
 
