@@ -45,6 +45,8 @@
 imugi-instances/
 ├── README.md
 ├── README.th.md
+├── SECURITY.md
+├── SECURITY.th.md
 ├── instances_catalog.json
 └── games/
     └── <game_key>/
@@ -70,6 +72,10 @@ https://raw.githubusercontent.com/NiRUNELEM/imugi-instances/main/instances_catal
 - **Instances:** [NiRUNELEM/imugi-instances](https://github.com/NiRUNELEM/imugi-instances)
 - **Language Packs:** [NiRUNELEM/imugi-lang-packs](https://github.com/NiRUNELEM/imugi-lang-packs)
 - **Add-ons:** [NiRUNELEM/imugi-addons](https://github.com/NiRUNELEM/imugi-addons)
+
+## ความปลอดภัย
+
+ดูรายละเอียดเวอร์ชันที่รองรับ กลไกการตรวจสอบฝั่งไคลเอ็นต์ ขอบเขตความไว้วางใจ และช่องทางแจ้งช่องโหว่ได้ที่ [SECURITY.th.md](SECURITY.th.md) ([English Security Policy](SECURITY.md))
 
 ## ใบอนุญาตและข้อสงวนสิทธิ์
 

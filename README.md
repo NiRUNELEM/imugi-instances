@@ -45,6 +45,8 @@ Engine-specific patching configuration lives inside `driver_config` and is passe
 imugi-instances/
 ├── README.md
 ├── README.th.md
+├── SECURITY.md
+├── SECURITY.th.md
 ├── instances_catalog.json
 └── games/
     └── <game_key>/
@@ -70,6 +72,10 @@ https://raw.githubusercontent.com/NiRUNELEM/imugi-instances/main/instances_catal
 - **Instances:** [NiRUNELEM/imugi-instances](https://github.com/NiRUNELEM/imugi-instances)
 - **Language Packs:** [NiRUNELEM/imugi-lang-packs](https://github.com/NiRUNELEM/imugi-lang-packs)
 - **Add-ons:** [NiRUNELEM/imugi-addons](https://github.com/NiRUNELEM/imugi-addons)
+
+## Security
+
+See [SECURITY.md](SECURITY.md) ([นโยบายความปลอดภัยภาษาไทย](SECURITY.th.md)) for supported versions, client-side validation controls, trust boundaries, and vulnerability reporting.
 
 ## License & Disclaimer
 
