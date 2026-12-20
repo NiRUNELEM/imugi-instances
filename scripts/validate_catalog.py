@@ -92,12 +92,32 @@ def is_forbidden_key(key: str) -> bool:
     return key in FORBIDDEN_CATALOG_KEYS or key.startswith(("latest_game_version", "detected_"))
 
 
-def is_safe_rel_path(raw: str, *, allow_filename_wildcard: bool = False) -> bool:
+ALLOWED_USER_ROOT_TOKENS = {
+    "$LOCALAPPDATALOW",
+    "$LOCALAPPDATA",
+    "$APPDATA",
+    "$DOCUMENTS",
+}
+
+
+def is_safe_rel_path(
+    raw: str,
+    *,
+    allow_filename_wildcard: bool = False,
+    allow_user_roots: bool = False,
+) -> bool:
     if not isinstance(raw, str) or not raw.strip():
         return False
     if "\x00" in raw or raw.startswith(("/", "\\")):
         return False
     norm = raw.replace("\\", "/").strip()
+    if norm.startswith("$"):
+        if not allow_user_roots or "/" not in norm:
+            return False
+        head, tail = norm.split("/", 1)
+        if head.upper() not in ALLOWED_USER_ROOT_TOKENS or not tail.strip():
+            return False
+        norm = tail.strip()
     if not norm or norm.startswith("/") or norm.endswith("/") or ":" in norm:
         return False
     parts = norm.split("/")
@@ -107,6 +127,8 @@ def is_safe_rel_path(raw: str, *, allow_filename_wildcard: bool = False) -> bool
         if any("*" in p or "?" in p for p in parts[:-1]):
             return False
         if "?" in parts[-1]:
+            return False
+        if parts[-1].count("*") > 1:
             return False
     elif any("*" in p or "?" in p for p in parts):
         return False
@@ -177,7 +199,8 @@ def validate_local_probe(probe: Any, ctx: str, errors: list[str]) -> None:
         errors.append(f"{ctx}: unsupported local_version_probe.kind '{kind}'")
         return
     rel = probe.get("path")
-    if rel is not None and str(rel).strip() and not is_safe_rel_path(str(rel)):
+    allow_roots = kind in {"json_file", "regex_file"}
+    if rel is not None and str(rel).strip() and not is_safe_rel_path(str(rel), allow_user_roots=allow_roots):
         errors.append(f"{ctx}: unsafe local_version_probe.path '{rel}'")
     if kind == "json_file" and (not rel or not str(probe.get("json_path", "")).strip()):
         errors.append(f"{ctx}: json_file probe requires path and json_path")
@@ -213,9 +236,11 @@ def validate_remote_probe(probe: Any, ctx: str, errors: list[str]) -> None:
         return
     if kind == "client_log":
         rel = probe.get("path")
-        if not isinstance(rel, str) or not is_safe_rel_path(rel, allow_filename_wildcard=True):
+        if not isinstance(rel, str) or not is_safe_rel_path(
+            rel, allow_filename_wildcard=True, allow_user_roots=True
+        ):
             errors.append(
-                f"{ctx}: client_log probe requires a safe relative path (wildcard allowed in filename only)"
+                f"{ctx}: client_log probe requires a safe relative or user-root path (wildcard allowed in filename only)"
             )
         validate_regex_pattern(
             probe.get("pattern"), ctx, "remote_version_probe.pattern", errors, required=True
