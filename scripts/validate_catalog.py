@@ -31,11 +31,28 @@ VALID_LOCAL_PROBE_KINDS = {
 VALID_REMOTE_PROBE_KINDS = {
     "none",
     "offline",
+    "client_log",
     "http_json",
     "http_regex",
     "http_header",
 }
 VALID_HTTP_METHODS = {"GET", "POST", "HEAD"}
+FORBIDDEN_HTTP_HEADERS = {
+    "host",
+    "cookie",
+    "set-cookie",
+    "authorization",
+    "proxy-authorization",
+    "content-length",
+    "transfer-encoding",
+    "connection",
+    "upgrade",
+}
+MAX_REMOTE_HEADERS = 6
+MAX_REMOTE_HEADER_LEN = 256
+MAX_REMOTE_BODY_BYTES = 1024
+MIN_CACHE_TTL_SECS = 300
+MAX_CACHE_TTL_SECS = 86400
 FORBIDDEN_CATALOG_KEYS = {
     "latest_game_version",
     "latest_game_version_updated_at",
@@ -47,6 +64,7 @@ FORBIDDEN_CATALOG_KEYS = {
     "detected_game_build_time",
     "detected_remote_version",
     "detected_remote_build_time",
+    "custom_version_probe",
 }
 REQUIRED_CATALOG_RECIPE_FIELDS = (
     "id",
@@ -70,13 +88,75 @@ REQUIRED_RECIPE_FIELDS = (
 )
 
 
-def is_safe_rel_path(raw: str) -> bool:
+def is_forbidden_key(key: str) -> bool:
+    return key in FORBIDDEN_CATALOG_KEYS or key.startswith(("latest_game_version", "detected_"))
+
+
+def is_safe_rel_path(raw: str, *, allow_filename_wildcard: bool = False) -> bool:
     if not isinstance(raw, str) or not raw.strip():
         return False
-    norm = raw.replace("\\", "/").strip()
-    if norm.startswith("/") or re.match(r"^[A-Za-z]:", norm):
+    if "\x00" in raw or raw.startswith(("/", "\\")):
         return False
-    return ".." not in Path(norm).parts
+    norm = raw.replace("\\", "/").strip()
+    if not norm or norm.startswith("/") or norm.endswith("/") or ":" in norm:
+        return False
+    parts = norm.split("/")
+    if any(p in {"", ".", ".."} for p in parts):
+        return False
+    if allow_filename_wildcard:
+        if any("*" in p or "?" in p for p in parts[:-1]):
+            return False
+        if "?" in parts[-1]:
+            return False
+    elif any("*" in p or "?" in p for p in parts):
+        return False
+    return True
+
+
+def validate_regex_pattern(
+    pat: Any, ctx: str, field: str, errors: list[str], *, required: bool = False
+) -> None:
+    if pat is None or (isinstance(pat, str) and not pat.strip()):
+        if required:
+            errors.append(f"{ctx}: {field} is required")
+        return
+    if not isinstance(pat, str):
+        errors.append(f"{ctx}: {field} must be a string")
+        return
+    try:
+        re.compile(pat)
+    except re.error as exc:
+        errors.append(f"{ctx}: invalid {field} ({exc})")
+
+
+def validate_remote_headers_and_body(probe: dict[str, Any], ctx: str, errors: list[str]) -> None:
+    headers = probe.get("headers")
+    if headers is not None:
+        if not isinstance(headers, dict):
+            errors.append(f"{ctx}: remote_version_probe.headers must be an object")
+        else:
+            if len(headers) > MAX_REMOTE_HEADERS:
+                errors.append(f"{ctx}: remote_version_probe.headers exceeds max {MAX_REMOTE_HEADERS} entries")
+            for k, v in headers.items():
+                if not isinstance(k, str) or not isinstance(v, str) or not k.strip():
+                    errors.append(
+                        f"{ctx}: remote_version_probe.headers keys must be non-empty strings and values must be strings"
+                    )
+                    continue
+                if any(ch in k or ch in v for ch in ("\r", "\n", "\x00")):
+                    errors.append(f"{ctx}: remote_version_probe.headers contains control characters")
+                if k.strip().lower() in FORBIDDEN_HTTP_HEADERS:
+                    errors.append(f"{ctx}: forbidden remote_version_probe header '{k}'")
+                if len(k) > MAX_REMOTE_HEADER_LEN or len(v) > MAX_REMOTE_HEADER_LEN:
+                    errors.append(
+                        f"{ctx}: remote_version_probe header '{k}' exceeds {MAX_REMOTE_HEADER_LEN} chars"
+                    )
+    body = probe.get("body")
+    if body is not None:
+        if not isinstance(body, str):
+            errors.append(f"{ctx}: remote_version_probe.body must be a string")
+        elif len(body.encode("utf-8")) > MAX_REMOTE_BODY_BYTES:
+            errors.append(f"{ctx}: remote_version_probe.body exceeds {MAX_REMOTE_BODY_BYTES} bytes")
 
 
 def load_json_no_bom(path: Path) -> Any:
@@ -105,12 +185,7 @@ def validate_local_probe(probe: Any, ctx: str, errors: list[str]) -> None:
         errors.append(f"{ctx}: regex_file probe requires path")
     if kind == "static" and not str(probe.get("value", "")).strip():
         errors.append(f"{ctx}: static probe requires value")
-    pat = probe.get("pattern")
-    if pat is not None and str(pat).strip():
-        try:
-            re.compile(str(pat))
-        except re.error as exc:
-            errors.append(f"{ctx}: invalid local_version_probe.pattern ({exc})")
+    validate_regex_pattern(probe.get("pattern"), ctx, "local_version_probe.pattern", errors)
 
 
 def validate_remote_probe(probe: Any, ctx: str, errors: list[str]) -> None:
@@ -123,7 +198,28 @@ def validate_remote_probe(probe: Any, ctx: str, errors: list[str]) -> None:
     if kind not in VALID_REMOTE_PROBE_KINDS:
         errors.append(f"{ctx}: unsupported remote_version_probe.kind '{kind}'")
         return
+    ttl = probe.get("cache_ttl_secs")
+    if ttl is not None:
+        if (
+            isinstance(ttl, bool)
+            or not isinstance(ttl, int)
+            or not (MIN_CACHE_TTL_SECS <= ttl <= MAX_CACHE_TTL_SECS)
+        ):
+            errors.append(
+                f"{ctx}: remote_version_probe.cache_ttl_secs must be an integer between "
+                f"{MIN_CACHE_TTL_SECS} and {MAX_CACHE_TTL_SECS}"
+            )
     if kind in {"none", "offline"}:
+        return
+    if kind == "client_log":
+        rel = probe.get("path")
+        if not isinstance(rel, str) or not is_safe_rel_path(rel, allow_filename_wildcard=True):
+            errors.append(
+                f"{ctx}: client_log probe requires a safe relative path (wildcard allowed in filename only)"
+            )
+        validate_regex_pattern(
+            probe.get("pattern"), ctx, "remote_version_probe.pattern", errors, required=True
+        )
         return
     url = str(probe.get("url", "")).strip()
     parsed = urlparse(url)
@@ -132,15 +228,14 @@ def validate_remote_probe(probe: Any, ctx: str, errors: list[str]) -> None:
     method = str(probe.get("method", "GET")).strip().upper()
     if method not in VALID_HTTP_METHODS:
         errors.append(f"{ctx}: unsupported remote_version_probe.method '{method}'")
-    if kind == "http_regex":
-        pat = str(probe.get("pattern", "")).strip()
-        if not pat:
-            errors.append(f"{ctx}: http_regex probe requires pattern")
-        else:
-            try:
-                re.compile(pat)
-            except re.error as exc:
-                errors.append(f"{ctx}: invalid remote_version_probe.pattern ({exc})")
+    validate_remote_headers_and_body(probe, ctx, errors)
+    validate_regex_pattern(
+        probe.get("pattern"),
+        ctx,
+        "remote_version_probe.pattern",
+        errors,
+        required=(kind == "http_regex"),
+    )
 
 
 def validate_catalog(root: Path) -> tuple[int, list[str]]:
@@ -164,9 +259,9 @@ def validate_catalog(root: Path) -> tuple[int, list[str]]:
         if not isinstance(entry, dict):
             errors.append(f"{ctx}: entry must be an object")
             continue
-        for bad in FORBIDDEN_CATALOG_KEYS:
-            if bad in entry:
-                errors.append(f"{ctx}: forbidden mutable/local field '{bad}' in static catalog")
+        for key in entry:
+            if is_forbidden_key(str(key)):
+                errors.append(f"{ctx}: forbidden mutable/local field '{key}' in static catalog")
         for field in REQUIRED_CATALOG_RECIPE_FIELDS:
             if not str(entry.get(field, "")).strip():
                 errors.append(f"{ctx}: missing required field '{field}'")
@@ -201,9 +296,9 @@ def validate_catalog(root: Path) -> tuple[int, list[str]]:
             errors.append(f"{rel_recipe}: root must be an object")
             continue
 
-        for bad in FORBIDDEN_CATALOG_KEYS:
-            if bad in recipe:
-                errors.append(f"{rel_recipe}: forbidden mutable/local field '{bad}' in static recipe")
+        for key in recipe:
+            if is_forbidden_key(str(key)):
+                errors.append(f"{rel_recipe}: forbidden mutable/local field '{key}' in static recipe")
         for field in REQUIRED_RECIPE_FIELDS:
             if not str(recipe.get(field, "")).strip():
                 errors.append(f"{rel_recipe}: missing required field '{field}'")
