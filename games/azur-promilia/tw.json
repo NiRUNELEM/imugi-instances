@@ -9,7 +9,13 @@
   "display_name": "Azur Promilia (TW)",
   "author": "NiRU",
   "official": true,
-  "pack_version": "1.1.2",
+  "pack_version": "1.1.3",
+  "local_version_probe": {
+    "kind": "yooasset_manifest"
+  },
+  "remote_version_probe": {
+    "kind": "none"
+  },
   "cover_file": "games/azur-promilia/assets/cover.webp",
   "icon_file": "games/azur-promilia/assets/icon.png",
   "cover_version": "3",
