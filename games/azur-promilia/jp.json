@@ -10,10 +10,8 @@
   "author": "NiRU",
   "official": true,
   "pack_version": "1.1.1",
-  "latest_game_version": "35381908",
-  "latest_game_version_updated_at": "2026-12-17T23:34:23Z",
   "local_version_probe": {
-    "kind": "addon"
+    "kind": "yooasset_manifest"
   },
   "remote_version_probe": {
     "kind": "none"

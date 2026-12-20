@@ -11,8 +11,6 @@
       "package_driver": "addon",
       "patcher_addon": "imugi-toolkit",
       "recipe_version": "1.1.1",
-      "latest_game_version": "35381908",
-      "latest_game_version_updated_at": "2026-12-17T23:34:23Z",
       "recipe_file": "games/azur-promilia/jp.json",
       "cover_file": "games/azur-promilia/assets/cover.webp",
       "icon_file": "games/azur-promilia/assets/icon.png",
